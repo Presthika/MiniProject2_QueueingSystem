@@ -1,61 +1,39 @@
-# Mini Project 2 - Queue Data 
+# Circular Queue in C++
 
-## Author 
-Presthika Vijaykumar - EECE2140 Computing Fundamentals 
+A circular array-based queue with a menu-driven test program, built for EECE 2140: Computing Fundamentals for Engineers at Northeastern University.
 
-## Project Overview 
-This project is a program in C++ with circular array-based Queue data structure with separation into header, implementation, and driver files. 
+## Features
 
-## File Structure 
+- `enqueue(item)`: add an element to the rear
+- `dequeue()`: remove and return the front element
+- `front()` / `peek()`: view the front element without removing it
+- `isEmpty()`, `isFull()`, `size()`: check queue state
+- `clear()`, `print()`: reset or display the queue
 
-```
-MiniProject2_QueueingSystem
-- header/ ---> Queue.h
-- src/ ---> Queue.cpp and main.cpp
-- tests/ ---> TESTING.md
-- README.md 
-```
-## Features 
-This Queue can:
-- enqueue(item): add element to rear of queue 
-- dequeue(item): remove and return the front element
-- peek() and front(): view front element without removal 
-- isEmpty(): check if the queue is empty 
-- isFull(): check if queue is full
-- size(): number of elements 
-- clear(): remove all elements 
-- print(): display all elements 
+## Design
 
-## Design 
-- Implementation: the circular array based queue 
-- Capacity: Maximum at 10, CAP = 10
-- Error Handling: throws expceptions for operations that are invalid 
-- First In First Out ordering 
+- **Circular array** with a fixed capacity of 10, so the front and rear indices wrap around instead of shifting elements
+- **First in, first out** ordering
+- **Exceptions** for invalid operations like dequeuing from an empty queue or enqueuing into a full one
+- Split into a header (`header/Queue.h`), implementation (`src/Queue.cpp`), and driver (`src/main.cpp`)
 
-## The Program 
+## How to run
 
-### Compile 
-```bash 
+```bash
 clang++ -I header src/Queue.cpp src/main.cpp -o queue_program
-```
-
-### Run
-```bash 
 ./queue_program
 ```
 
-## Example
-```
-Enter Choice: 1
-Enter Value for Enqueue: 42
+Choose option 9 in the menu to run the built-in tests.
 
-Enter Choice: 8
-Queue Contents (front to rear): 42
-```
+## Testing
 
-## Testing 
-The Testing.md or `tests/TESTING.md` includes the tests for:
-1. Filling the queue to capacity 
-2. Emptying the queue completly 
-3. Cicular wrap-around behavior 
-4. Mixed operation sequeneces 
+`tests/TESTING.md` covers four cases, all passing:
+1. Filling the queue to capacity, with overflow errors caught
+2. Emptying the queue, with underflow errors caught
+3. Circular wrap-around
+4. Mixed enqueue and dequeue sequences
+
+## Author
+
+Presthika Vijaykumar
